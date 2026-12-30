@@ -1,216 +1,135 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BEZ-LAGOV — Чистая настройка и ускорение Windows 10/11</title>
-    <style>
-        :root {
-            --bg: #050506;
-            --card: #0c0c0f;
-            --border: #1d1d24;
-            --text: #f4f4f5;
-            --muted: #8e8e98;
-            --red: #e11d48;
-            --red-dark: #9f1239;
-            --red-glow: rgba(225, 29, 72, 0.18);
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; }
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            background-image: radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.08) 0%, transparent 55%);
-        }
-        .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-        header {
-            padding: 24px 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid var(--border);
-        }
-        .logo { font-weight: 900; font-size: 1.25rem; letter-spacing: 0.08em; color: var(--text); text-decoration: none; }
-        .logo span { color: var(--red); }
-        .nav-tabs { display: flex; gap: 10px; }
-        .tab-btn {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--muted);
-            padding: 8px 16px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            font-weight: 600;
-            transition: 0.2s;
-        }
-        .tab-btn:hover { color: var(--text); border-color: #3f3f46; }
-        .tab-btn.active {
-            background: var(--card);
-            color: var(--red);
-            border-color: var(--red);
-        }
-        .tab-content { display: none; animation: fadeIn 0.25s ease; }
-        .tab-content.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-        .btn {
-            display: inline-block;
-            background: var(--red);
-            color: #fff;
-            padding: 13px 28px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: 0.2s;
-            box-shadow: 0 4px 18px var(--red-glow);
-        }
-        .btn:hover { background: var(--red-dark); transform: translateY(-1px); }
-        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); box-shadow: none; }
-        .btn-outline:hover { border-color: var(--red); background: var(--card); }
-
-        .hero {
-            padding: 70px 0 55px;
-            text-align: center;
-            position: relative;
-        }
-        .anime-art {
-            width: 88px;
-            height: 88px;
-            margin: 0 auto 20px;
-            border-radius: 50%;
-            border: 1px solid var(--border);
-            background: var(--card);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 0 25px rgba(0,0,0,0.8);
-        }
-        .badge {
-            display: inline-block;
-            background: var(--card);
-            border: 1px solid var(--border);
-            color: var(--muted);
-            padding: 5px 14px;
-            border-radius: 99px;
-            font-size: 0.82rem;
-            margin-bottom: 20px;
-        }
-        .badge b { color: var(--red); }
-        h1 { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 800; line-height: 1.15; margin-bottom: 18px; }
-        h1 span { color: var(--red); }
-        .hero p { color: var(--muted); font-size: 1.05rem; max-width: 640px; margin: 0 auto 30px; }
-        .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-
-        section { padding: 45px 0; }
-        h2 { font-size: 1.65rem; font-weight: 700; margin-bottom: 28px; text-align: center; }
-        h2 span { color: var(--red); }
-
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
-        .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 26px; }
-        .card h3 { font-size: 1.1rem; margin-bottom: 10px; }
-        .card h3 span { color: var(--red); margin-right: 8px; font-family: monospace; }
-        .card p { color: var(--muted); font-size: 0.93rem; }
-
-        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; max-width: 780px; margin: 0 auto; }
-        .price-card { display: flex; flex-direction: column; justify-content: space-between; position: relative; }
-        .price-card.featured { border-color: var(--red); box-shadow: 0 0 25px var(--red-glow); }
-        .tag {
-            position: absolute; top: -11px; right: 20px;
-            background: var(--red); color: #fff;
-            font-size: 0.72rem; font-weight: 700; padding: 3px 11px; border-radius: 99px; text-transform: uppercase;
-        }
-        .price { font-size: 2.2rem; font-weight: 800; margin: 12px 0; color: var(--text); }
-        .price-card ul { list-style: none; margin-bottom: 26px; color: var(--muted); font-size: 0.93rem; }
-        .price-card ul li { margin-bottom: 9px; padding-left: 18px; position: relative; }
-        .price-card ul li::before { content: "—"; position: absolute; left: 0; color: var(--red); font-weight: bold; }
-        .price-card .btn { width: 100%; text-align: center; }
-
-        .simple-box {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 28px;
-            max-width: 780px;
-            margin: 0 auto;
-            color: var(--muted);
-            font-size: 0.96rem;
-        }
-        .simple-box p { margin-bottom: 14px; }
-        .simple-box p:last-child { margin-bottom: 0; }
-        .simple-box strong { color: var(--text); }
-
-        /* Стили для вкладки инструкции */
-        .guide-box { max-width: 760px; margin: 40px auto; }
-        .step {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 22px 26px;
-            margin-bottom: 16px;
-        }
-        .step-num { color: var(--red); font-weight: 800; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; display: block; }
-        .step h3 { font-size: 1.1rem; margin-bottom: 8px; }
-        .step p, .step li { color: var(--muted); font-size: 0.94rem; }
-        .step ul { list-style: none; margin-top: 8px; }
-        .step ul li { padding-left: 16px; position: relative; margin-bottom: 6px; }
-        .step ul li::before { content: "•"; position: absolute; left: 0; color: var(--red); }
-        .code-pill {
-            display: inline-block;
-            background: #18181f;
-            border: 1px solid #2b2b36;
-            color: var(--text);
-            padding: 2px 8px;
-            border-radius: 5px;
-            font-family: monospace;
-            font-size: 0.9rem;
-        }
-        .link-red { color: var(--red); text-decoration: none; font-weight: 600; border-bottom: 1px dashed var(--red); }
-        .link-red:hover { opacity: 0.8; }
-
-        footer { text-align: center; padding: 30px 0; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 50px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BEZ-LAGOV — Ускорение и настройка Windows 10/11</title>
+<style>
+:root{--bg:#050506;--card:#0c0c0f;--border:#1d1d24;--text:#f4f4f5;--muted:#8e8e98;--red:#e11d48;--red-dark:#9f1239;--glow:rgba(225,29,72,0.18)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:var(--bg);color:var(--text);line-height:1.6;background-image:radial-gradient(circle at 50% 0%,rgba(225,29,72,0.09) 0%,transparent 55%)}
+.container{max-width:960px;margin:0 auto;padding:0 20px}
+header{padding:24px 0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
+.logo{font-weight:900;font-size:1.25rem;letter-spacing:.08em;color:var(--text);cursor:pointer}
+.logo span{color:var(--red)}
+.nav-tabs{display:flex;gap:10px}
+.tab-btn{background:0 0;border:1px solid var(--border);color:var(--muted);padding:8px 16px;border-radius:8px;cursor:pointer;font-size:.9rem;font-weight:600;transition:.2s}
+.tab-btn:hover{color:var(--text);border-color:#3f3f46}
+.tab-btn.active{background:var(--card);color:var(--red);border-color:var(--red)}
+.tab-content{display:none}.tab-content.active{display:block}
+.btn{display:inline-block;background:var(--red);color:#fff;padding:13px 28px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.95rem;transition:.2s;box-shadow:0 4px 18px var(--glow);cursor:pointer;border:none}
+.btn:hover{background:var(--red-dark);transform:translateY(-1px)}
+.btn-outline{background:0 0;border:1px solid var(--border);color:var(--text);box-shadow:none}
+.btn-outline:hover{border-color:var(--red);background:var(--card)}
+.hero{padding:65px 0 50px;text-align:center}
+.badge{display:inline-block;background:var(--card);border:1px solid var(--border);color:var(--muted);padding:5px 14px;border-radius:99px;font-size:.82rem;margin-bottom:20px}
+.badge b{color:var(--red)}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;line-height:1.15;margin-bottom:18px}
+h1 span,h2 span{color:var(--red)}
+.hero p{color:var(--muted);font-size:1.05rem;max-width:640px;margin:0 auto 30px}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+section{padding:45px 0}
+h2{font-size:1.65rem;font-weight:700;margin-bottom:28px;text-align:center}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:26px}
+.card h3{font-size:1.1rem;margin-bottom:10px}
+.card h3 span{color:var(--red);margin-right:8px;font-family:monospace}
+.card p{color:var(--muted);font-size:.93rem}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;max-width:780px;margin:0 auto}
+.price-card{display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.price-card.featured{border-color:var(--red);box-shadow:0 0 25px var(--glow)}
+.tag{position:absolute;top:-11px;right:20px;background:var(--red);color:#fff;font-size:.72rem;font-weight:700;padding:3px 11px;border-radius:99px;text-transform:uppercase}
+.price{font-size:2.2rem;font-weight:800;margin:12px 0}
+.price-card ul{list-style:none;margin-bottom:26px;color:var(--muted);font-size:.93rem}
+.price-card ul li{margin-bottom:9px;padding-left:18px;position:relative}
+.price-card ul li::before{content:"—";position:absolute;left:0;color:var(--red);font-weight:700}
+.price-card .btn{width:100%;text-align:center}
+.simple-box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px;max-width:780px;margin:0 auto;color:var(--muted);font-size:.96rem}
+.simple-box p{margin-bottom:14px}.simple-box p:last-child{margin-bottom:0}.simple-box strong{color:var(--text)}
+.guide-box{max-width:760px;margin:35px auto}
+.step{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px 26px;margin-bottom:16px}
+.step-num{color:var(--red);font-weight:800;font-size:.82rem;text-transform:uppercase;margin-bottom:6px;display:block}
+.step h3{font-size:1.08rem;margin-bottom:8px}
+.step p,.step li{color:var(--muted);font-size:.94rem}
+.step ul{list-style:none;margin-top:8px}
+.step ul li{padding-left:16px;position:relative;margin-bottom:6px}
+.step ul li::before{content:"•";position:absolute;left:0;color:var(--red)}
+.pill{background:#18181f;border:1px solid #2b2b36;color:var(--text);padding:2px 8px;border-radius:5px;font-family:monospace}
+.link-red{color:var(--red);text-decoration:none;font-weight:600;border-bottom:1px dashed var(--red)}
+footer{text-align:center;padding:30px 0;color:var(--muted);font-size:.85rem;border-top:1px solid var(--border);margin-top:50px}
+</style>
 </head>
 <body>
-
 <div class="container">
-    <header>
-        <a href="#" class="logo" onclick="switchTab('main')">BEZ<span>-LAGOV</span></a>
-        <div class="nav-tabs">
-            <button class="tab-btn active" id="btn-main" onclick="switchTab('main')">Главная</button>
-            <button class="tab-btn" id="btn-guide" onclick="switchTab('guide')">Подготовка ПК (3 мин)</button>
-        </div>
-    </header>
+<header>
+<span class="logo" onclick="tab('main')">BEZ<span>-LAGOV</span></span>
+<div class="nav-tabs">
+<button class="tab-btn active" id="b-main" onclick="tab('main')">Главная</button>
+<button class="tab-btn" id="b-guide" onclick="tab('guide')">Подготовка ПК (3 мин)</button>
+</div>
+</header>
 
-    <!-- ВКЛАДКА 1: ГЛАВНАЯ -->
-    <div id="tab-main" class="tab-content active">
-        <div class="hero">
-            <!-- Ч/Б минималистичный арт в стиле аниме-киберпанк -->
-            <div class="anime-art" title="BEZ-LAGOV">
-                <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
-                    <circle cx="32" cy="32" r="28" stroke="#27272a" stroke-width="1.5"/>
-                    <path d="M18 28L27 32L18 35" stroke="#f4f4f5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M46 28L37 32L46 35" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M27 44C30 46 34 46 37 44" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round"/>
-                    <path d="M14 22C18 14 46 14 50 22" stroke="#52525b" stroke-width="1.5" stroke-linecap="round"/>
-                </svg>
-            </div>
+<div id="t-main" class="tab-content active">
+<div class="hero">
+<div class="badge"><b>●</b> Windows 10 & 11 • Удаленно через AnyDesk</div>
+<h1>Ускорение и чистая настройка ПК <span>без лишнего хлама</span></h1>
+<p>Подойдет даже для очень слабого железа — уберу тормоза, подвисания и помогу продлить жизнь компьютеру, чтобы в играх и работе стало заметно плавнее.</p>
+<div class="hero-actions">
+<a href="https://vk.com" target="_blank" class="btn">Написать в ВК</a>
+<button class="btn btn-outline" onclick="tab('guide')">Как подготовить ПК</button>
+</div>
+</div>
 
-            <div class="badge"><b>●</b> Windows 10 & 11 • Удаленно через AnyDesk</div>
-            <h1>Ускорение и чистая настройка ПК <span>без лишнего хлама</span></h1>
-            <p>Подойдет даже для очень слабого железа — уберу тормоза, подвисания и помогу продлить жизнь компьютеру, чтобы в играх и работе стало заметно плавнее.</p>
-            <div class="hero-actions">
-                <a href="https://vk.com" target="_blank" class="btn">Написать в ВК</a>
-                <button class="btn btn-outline" onclick="switchTab('guide')">Как подготовить ПК</button>
-            </div>
-        </div>
+<section>
+<h2>Что <span>именно</span> я сделаю</h2>
+<div class="grid-3">
+<div class="card"><h3><span>01</span>Настройка Windows и вид</h3><p>Ручная оптимизация питания, графики и быстродействия. Сделаю интерфейс чистым и минималистичным без лишнего визуального мусора.</p></div>
+<div class="card"><h3><span>02</span>Службы и автозагрузка</h3><p>Уберу лишнее из автозагрузки и отключу телеметрию. По желанию настрою фоновые процессы и очищу старые точки восстановления, забивающие диск.</p></div>
+<div class="card"><h3><span>03</span>Чистка, сеть и драйверы</h3><p>Вычищу системный мусор, поднастрою интернет для более стабильного пинга, проверю и установлю все нужные свежие драйверы.</p></div>
+</div>
+</section>
 
-        <section>
-            <h2>Что <span>именно</span> я сделаю</h2>
-            <div class="grid-3">
-                <div class="card">
-                    <h3><span>01</span>Настройка Windows и вид</h3>
-                    <p>Ручная оптимизация питания, графики и быстродействия. Сделаю интерфейс чистым и минималистичным без лишнего визуального мусора.</p>
-                </div>
-                <div class="card">
+<section>
+<h2>Тарифы</h2>
+<div class="grid-2">
+<div class="card price-card">
+<div><h3>Только драйверы</h3><div class="price">350 ₽</div>
+<ul><li>Проверка текущей конфигурации</li><li>Скачивание официальных версий</li><li>Чистая установка свежих драйверов</li></ul></div>
+<a href="https://vk.com" target="_blank" class="btn btn-outline">Заказать в ВК</a>
+</div>
+<div class="card price-card featured"><span class="tag">Оптимально</span>
+<div><h3>Полный</h3><div class="price">450 ₽</div>
+<ul><li>Полная ручная настройка Windows</li><li>Минималистичный и чистый интерфейс</li><li>Отключение служб, телеметрии и мусора</li><li>Настройка сети + свежие драйверы</li></ul></div>
+<a href="https://vk.com" target="_blank" class="btn">Заказать в ВК</a>
+</div>
+</div>
+</section>
+
+<section>
+<h2>Условия и <span>подход</span></h2>
+<div class="simple-box">
+<p>Я ни с кем не соревнуюсь в цифрах и тестах — просто настраиваю систему так, как мне самому нравится и как давно использую на своем ПК. Всё делаю у вас на глазах, вы видите каждое действие на своем экране.</p>
+<p><strong>Безопасность данных:</strong> заранее покажите или напишите, где лежат важные файлы и какими программами вы постоянно пользуетесь (что точно нельзя удалять и отключать), чтобы я их не задел.</p>
+<p><strong>Формат работы:</strong> работаю спокойно и без спешки (1–2 часа), свои действия по ходу настройки не комментирую — просто делаю результат. Перед началом ознакомьтесь с инструкцией во вкладке <a href="#" class="link-red" onclick="tab('guide');return false">«Подготовка ПК»</a>.</p>
+</div>
+</section>
+</div>
+
+<div id="t-guide" class="tab-content">
+<div class="guide-box">
+<h2>Как подготовить компьютер <span>(3 минуты)</span></h2>
+<div class="step"><span class="step-num">Шаг 01</span><h3>Скачайте и установите AnyDesk</h3>
+<p>Скачайте программу с официального сайта: <a href="https://anydesk.com" target="_blank" class="link-red">https://anydesk.com</a></p>
+<p style="margin-top:6px">Откройте файл и обязательно нажмите <strong>«Установить AnyDesk»</strong> — иначе программа не запустится сама после перезагрузок ПК.</p></div>
+<div class="step"><span class="step-num">Шаг 02</span><h3>Задайте временный пароль для перезагрузок</h3>
+<p>Чтобы я мог сам переподключаться после 3–4 перезагрузок системы:</p>
+<ul><li>Нажмите на три полоски <strong>☰</strong> в правом верхнем углу AnyDesk и выберите <strong>«Настройки»</strong>.</li>
+<li>В левом меню откройте вкладку <strong>«Доступ»</strong>.</li>
+<li>В блоке <strong>«Неконтролируемый доступ»</strong> нажмите <strong>«Установить пароль»</strong>.</li>
+<li>Введите временный пароль от 8 символов с буквами и цифрами (например, <span class="pill">Temp1234</span>) и нажмите <strong>«Применить»</strong>. После работы вы его удалите.</li></ul></div>
+<div class="step"><span class="step-num">Шаг 03</span><h3>Отправьте данные для подключения</h3>
+<p>Пришлите мне в личные сообщения ВК цифры из раздела <strong>«Это рабочее место»</strong> и придуманный пароль.</p></div>
+
+<h2 style="margin-top:40px">Как пойдет работа <span>(1–2 часа)</span></h2>
+<div class="step"><span class="step-num">Этап 1 • Старт</span><p>Я подключаюсь, вы показываете важные папки и нужные программы. После этого переводите первую половину оплаты — <strong>225 ₽</strong> (или <strong>175 ₽</strong>, если нужны только драйверы).</p></div>
+<div class="step"><span class="step-num">Этап 2 • Настройка</span><p>Я молча делаю всю работу — не отвлекаюсь на чат, а вы наблюдаете за каждым действием на своем экране.</p></div>
