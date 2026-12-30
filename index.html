@@ -55,7 +55,6 @@ footer{text-align:center;padding:28px 0;color:#71717a;font-size:.85rem;border-to
 <button class="tbtn" id="bg" onclick="go('g')">Подготовка ПК (3 мин)</button>
 </div>
 </header>
-
 <div id="pm" class="page on">
 <div class="hero">
 <div class="avatar">
@@ -131,3 +130,19 @@ footer{text-align:center;padding:28px 0;color:#71717a;font-size:.85rem;border-to
 <div class="step"><b class="num">Этап 1 • Старт</b><p>Я подключаюсь, вы показываете важные папки и нужные программы. После этого переводите первую половину оплаты — <strong>225 ₽</strong> (или <strong>175 ₽</strong>, если нужны только драйверы).</p></div>
 <div class="step"><b class="num">Этап 2 • Настройка</b><p>Я молча делаю всю работу — не отвлекаюсь на чат, а вы наблюдаете за каждым действием на своем экране.</p></div>
 <div class="step"><b class="num">Этап 3 • Проверка</b><p>После финальной перезагрузки проверяете работу компьютера, удаляете временный пароль в AnyDesk и переводите вторую половину оплаты.</p></div>
+<div style="text-align:center;margin-top:28px"><a href="https://vk.com" target="_blank" class="btn">Написать мне в ВК</a></div>
+</div>
+
+<footer>BEZ-LAGOV • Удаленная настройка ПК через AnyDesk</footer>
+</div>
+<script>
+function go(x){
+document.querySelectorAll('.page').forEach(e=>e.classList.remove('on'));
+document.querySelectorAll('.tbtn').forEach(e=>e.classList.remove('on'));
+document.getElementById('p'+x).classList.add('on');
+document.getElementById('b'+x).classList.add('on');
+window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
