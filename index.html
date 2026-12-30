@@ -5,45 +5,47 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BEZ-LAGOV — Настройка и ускорение Windows 10/11</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
-body{background:#050506;color:#f4f4f5;line-height:1.6;background-image:radial-gradient(circle at 50% 0%,rgba(225,29,72,.12),transparent 55%)}
-.wrap{max-width:940px;margin:0 auto;padding:0 20px}
-header{padding:22px 0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1d1d24}
-.logo{font-weight:900;font-size:1.25rem;letter-spacing:.08em;cursor:pointer}.logo span,.red{color:#e11d48}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:#09090b;color:#f4f4f5;line-height:1.6}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+header{padding:24px 0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1f1f23}
+.logo{font-weight:800;font-size:1.2rem;letter-spacing:.06em;cursor:pointer}
+.logo span,.red{color:#dc2626}
 .tabs{display:flex;gap:8px}
-.tbtn{background:0 0;border:1px solid #1d1d24;color:#8e8e98;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.88rem}
-.tbtn.on{background:#0c0c0f;color:#e11d48;border-color:#e11d48}
+.tbtn{background:transparent;border:1px solid #1f1f23;color:#a1a1aa;padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:500;font-size:.9rem;transition:.15s}
+.tbtn:hover{color:#f4f4f5;border-color:#3f3f46}
+.tbtn.on{background:#121215;color:#f4f4f5;border-color:#dc2626}
 .page{display:none}.page.on{display:block}
-.btn{display:inline-block;background:#e11d48;color:#fff;padding:12px 26px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.95rem;border:none;cursor:pointer;box-shadow:0 4px 18px rgba(225,29,72,.22)}
-.btn:hover{background:#be123c}
-.btn2{background:0 0;border:1px solid #27272a;color:#f4f4f5;box-shadow:none}.btn2:hover{border-color:#e11d48;background:#0c0c0f}
-.hero{padding:55px 0 45px;text-align:center}
-.avatar{width:110px;height:110px;margin:0 auto 20px;border-radius:50%;border:2px solid #27272a;background:#0c0c0f;overflow:hidden;box-shadow:0 0 25px rgba(225,29,72,.2)}
-.badge{display:inline-block;background:#0c0c0f;border:1px solid #1d1d24;color:#8e8e98;padding:4px 14px;border-radius:99px;font-size:.82rem;margin-bottom:16px}
-h1{font-size:clamp(1.9rem,5vw,2.9rem);font-weight:800;line-height:1.15;margin-bottom:16px}
-.hero p{color:#9ca3af;max-width:620px;margin:0 auto 28px}
+.btn{display:inline-block;background:#dc2626;color:#fff;padding:12px 26px;border-radius:6px;text-decoration:none;font-weight:600;font-size:.95rem;border:none;cursor:pointer;transition:.15s}
+.btn:hover{background:#b91c1c}
+.btn2{background:#121215;border:1px solid #27272a;color:#f4f4f5}.btn2:hover{border-color:#52525b;background:#18181b}
+.hero{padding:70px 0 55px;text-align:center}
+.badge{display:inline-block;background:#121215;border:1px solid #1f1f23;color:#a1a1aa;padding:5px 14px;border-radius:99px;font-size:.82rem;margin-bottom:20px}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;line-height:1.15;margin-bottom:18px;letter-spacing:-.02em}
+.hero p{color:#a1a1aa;max-width:620px;margin:0 auto 30px;font-size:1.05rem}
 .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-section{padding:40px 0}
-h2{font-size:1.6rem;text-align:center;margin-bottom:24px}
+section{padding:45px 0}
+h2{font-size:1.6rem;font-weight:700;text-align:center;margin-bottom:28px}
 .g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;max-width:760px;margin:0 auto}
-.card{background:#0c0c0f;border:1px solid #1d1d24;border-radius:12px;padding:24px}
-.card h3{font-size:1.08rem;margin-bottom:8px}.card p{color:#9ca3af;font-size:.92rem}
+.card{background:#121215;border:1px solid #1f1f23;border-radius:10px;padding:26px}
+.card h3{font-size:1.08rem;margin-bottom:10px}.card p{color:#a1a1aa;font-size:.93rem}
 .pcard{display:flex;flex-direction:column;justify-content:space-between;position:relative}
-.pcard.hot{border-color:#e11d48;box-shadow:0 0 22px rgba(225,29,72,.15)}
-.tag{position:absolute;top:-11px;right:18px;background:#e11d48;color:#fff;font-size:.7rem;font-weight:700;padding:3px 10px;border-radius:99px}
-.price{font-size:2.1rem;font-weight:800;margin:10px 0}
-.pcard ul{list-style:none;margin-bottom:22px;color:#9ca3af;font-size:.92rem}
-.pcard li{margin-bottom:8px;padding-left:16px;position:relative}.pcard li::before{content:"—";position:absolute;left:0;color:#e11d48}
+.pcard.hot{border-color:#dc2626}
+.tag{position:absolute;top:-11px;right:18px;background:#dc2626;color:#fff;font-size:.7rem;font-weight:700;padding:3px 10px;border-radius:4px;text-transform:uppercase}
+.price{font-size:2.2rem;font-weight:800;margin:12px 0}
+.pcard ul{list-style:none;margin-bottom:24px;color:#a1a1aa;font-size:.93rem}
+.pcard li{margin-bottom:8px;padding-left:16px;position:relative}.pcard li::before{content:"—";position:absolute;left:0;color:#dc2626}
 .pcard .btn{width:100%;text-align:center}
-.box{background:#0c0c0f;border:1px solid #1d1d24;border-radius:12px;padding:26px;max-width:760px;margin:0 auto;color:#9ca3af;font-size:.95rem}
-.box p{margin-bottom:12px}.box p:last-child{margin-bottom:0}.box strong{color:#f4f4f5}
-.step{background:#0c0c0f;border:1px solid #1d1d24;border-radius:12px;padding:20px 24px;max-width:740px;margin:0 auto 14px}
-.step b.num{color:#e11d48;font-size:.8rem;text-transform:uppercase;display:block;margin-bottom:4px}
-.step p,.step li{color:#9ca3af;font-size:.93rem}.step ul{list-style:none;margin-top:6px}.step li{padding-left:14px;position:relative;margin-bottom:5px}.step li::before{content:"•";position:absolute;left:0;color:#e11d48}
-.pill{background:#18181f;border:1px solid #2b2b36;color:#fff;padding:1px 7px;border-radius:4px;font-family:monospace}
-.lnk{color:#e11d48;text-decoration:none;border-bottom:1px dashed #e11d48;font-weight:600}
-footer{text-align:center;padding:28px 0;color:#71717a;font-size:.85rem;border-top:1px solid #1d1d24;margin-top:40px}
+.box{background:#121215;border:1px solid #1f1f23;border-radius:10px;padding:28px;max-width:760px;margin:0 auto;color:#a1a1aa;font-size:.95rem}
+.box p{margin-bottom:14px}.box p:last-child{margin-bottom:0}.box strong{color:#f4f4f5}
+.step{background:#121215;border:1px solid #1f1f23;border-radius:10px;padding:22px 26px;max-width:740px;margin:0 auto 14px}
+.step b.num{color:#dc2626;font-size:.8rem;text-transform:uppercase;display:block;margin-bottom:4px}
+.step h3{font-size:1.05rem;margin-bottom:6px}
+.step p,.step li{color:#a1a1aa;font-size:.93rem}.step ul{list-style:none;margin-top:6px}.step li{padding-left:14px;position:relative;margin-bottom:5px}.step li::before{content:"•";position:absolute;left:0;color:#dc2626}
+.pill{background:#1c1c21;border:1px solid #2e2e36;color:#fff;padding:1px 7px;border-radius:4px;font-family:monospace}
+.lnk{color:#dc2626;text-decoration:none;border-bottom:1px solid #dc2626;font-weight:600}
+footer{text-align:center;padding:30px 0;color:#71717a;font-size:.85rem;border-top:1px solid #1f1f23;margin-top:45px}
 </style>
 </head>
 <body>
@@ -55,30 +57,20 @@ footer{text-align:center;padding:28px 0;color:#71717a;font-size:.85rem;border-to
 <button class="tbtn" id="bg" onclick="go('g')">Подготовка ПК (3 мин)</button>
 </div>
 </header>
+
 <div id="pm" class="page on">
 <div class="hero">
-<div class="avatar">
-<svg viewBox="0 0 120 120" width="110" height="110">
-<rect width="120" height="120" fill="#09090b"/>
-<path d="M25 120 C25 88, 95 88, 95 120" fill="#18181b" stroke="#3f3f46" stroke-width="2"/>
-<path d="M36 52 C36 26, 84 26, 84 52 C84 74, 72 86, 60 88 C48 86, 36 74, 36 52 Z" fill="#e4e4e7"/>
-<path d="M30 56 L36 30 L48 44 L60 24 L72 44 L84 30 L90 56 L82 46 L74 58 L60 46 L46 58 L38 46 Z" fill="#18181b" stroke="#52525b" stroke-width="1.5"/>
-<polygon points="44,58 55,61 45,63" fill="#e11d48"/>
-<polygon points="76,58 65,61 75,63" fill="#e11d48"/>
-<path d="M55 75 Q60 78 65 75" stroke="#18181b" stroke-width="2" fill="none" stroke-linecap="round"/>
-</svg>
-</div>
 <div class="badge"><span class="red">●</span> Windows 10 & 11 • Удаленно через AnyDesk</div>
-<h1>Ускорение и чистая настройка ПК <span class="red">без лишнего хлама</span></h1>
+<h1>Ускорение и чистая настройка ПК без лишнего хлама</h1>
 <p>Подойдет даже для очень слабого железа — уберу тормоза, подвисания и помогу продлить жизнь компьютеру, чтобы в играх и работе стало заметно плавнее.</p>
 <div class="btns">
-<a href="https://vk.com" target="_blank" class="btn">Написать в ВК</a>
+<a href="https://vk.ru" target="_blank" class="btn">Написать в ВК</a>
 <button class="btn btn2" onclick="go('g')">Как подготовить ПК</button>
 </div>
 </div>
 
 <section>
-<h2>Что <span class="red">именно</span> я сделаю</h2>
+<h2>Что именно я сделаю</h2>
 <div class="g3">
 <div class="card"><h3><span class="red">01</span> Настройка Windows и вид</h3><p>Ручная оптимизация питания, графики и быстродействия. Сделаю интерфейс чистым и минималистичным без лишнего визуального мусора.</p></div>
 <div class="card"><h3><span class="red">02</span> Службы и автозагрузка</h3><p>Уберу лишнее из автозагрузки и отключу телеметрию. По желанию настрою фоновые процессы и очищу старые точки восстановления.</p></div>
@@ -92,18 +84,18 @@ footer{text-align:center;padding:28px 0;color:#71717a;font-size:.85rem;border-to
 <div class="card pcard">
 <div><h3>Только драйверы</h3><div class="price">350 ₽</div>
 <ul><li>Проверка текущей конфигурации</li><li>Скачивание официальных версий</li><li>Чистая установка свежих драйверов</li></ul></div>
-<a href="https://vk.com" target="_blank" class="btn btn2">Заказать в ВК</a>
+<a href="https://vk.ru" target="_blank" class="btn btn2">Заказать в ВК</a>
 </div>
 <div class="card pcard hot"><span class="tag">Оптимально</span>
 <div><h3>Полный</h3><div class="price">450 ₽</div>
 <ul><li>Полная ручная настройка Windows</li><li>Минималистичный и чистый интерфейс</li><li>Отключение служб, телеметрии и мусора</li><li>Настройка сети + свежие драйверы</li></ul></div>
-<a href="https://vk.com" target="_blank" class="btn">Заказать в ВК</a>
+<a href="https://vk.ru" target="_blank" class="btn">Заказать в ВК</a>
 </div>
 </div>
 </section>
 
 <section>
-<h2>Условия <span class="red">и подход</span></h2>
+<h2>Условия и подход</h2>
 <div class="box">
 <p>Я ни с кем не соревнуюсь в цифрах и тестах — просто настраиваю систему так, как мне самому нравится и как давно использую на своем ПК. Всё делаю у вас на глазах, вы видите каждое действие на своем экране.</p>
 <p><strong>Безопасность данных:</strong> заранее покажите или напишите, где лежат важные файлы и какими программами вы постоянно пользуетесь (что точно нельзя удалять и отключать), чтобы я их не задел.</p>
@@ -112,8 +104,8 @@ footer{text-align:center;padding:28px 0;color:#71717a;font-size:.85rem;border-to
 </section>
 </div>
 
-<div id="pg" class="page" style="padding-top:35px">
-<h2>Как подготовить компьютер <span class="red">(3 минуты)</span></h2>
+<div id="pg" class="page" style="padding-top:40px">
+<h2>Как подготовить компьютер (3 минуты)</h2>
 <div class="step"><b class="num">Шаг 01</b><h3>Скачайте и установите AnyDesk</h3>
 <p>Скачайте программу с официального сайта: <a href="https://anydesk.com" target="_blank" class="lnk">https://anydesk.com</a></p>
 <p style="margin-top:6px">Откройте файл и обязательно нажмите <strong>«Установить AnyDesk»</strong> — иначе программа не запустится сама после перезагрузок ПК.</p></div>
@@ -126,11 +118,11 @@ footer{text-align:center;padding:28px 0;color:#71717a;font-size:.85rem;border-to
 <div class="step"><b class="num">Шаг 03</b><h3>Отправьте данные для подключения</h3>
 <p>Пришлите мне в личные сообщения ВК цифры из раздела <strong>«Это рабочее место»</strong> и придуманный пароль.</p></div>
 
-<h2 style="margin-top:35px">Как пойдет работа <span class="red">(1–2 часа)</span></h2>
+<h2 style="margin-top:40px">Как пойдет работа (1–2 часа)</h2>
 <div class="step"><b class="num">Этап 1 • Старт</b><p>Я подключаюсь, вы показываете важные папки и нужные программы. После этого переводите первую половину оплаты — <strong>225 ₽</strong> (или <strong>175 ₽</strong>, если нужны только драйверы).</p></div>
 <div class="step"><b class="num">Этап 2 • Настройка</b><p>Я молча делаю всю работу — не отвлекаюсь на чат, а вы наблюдаете за каждым действием на своем экране.</p></div>
 <div class="step"><b class="num">Этап 3 • Проверка</b><p>После финальной перезагрузки проверяете работу компьютера, удаляете временный пароль в AnyDesk и переводите вторую половину оплаты.</p></div>
-<div style="text-align:center;margin-top:28px"><a href="https://vk.com" target="_blank" class="btn">Написать мне в ВК</a></div>
+<div style="text-align:center;margin-top:30px"><a href="https://vk.ru" target="_blank" class="btn">Написать мне в ВК</a></div>
 </div>
 
 <footer>BEZ-LAGOV • Удаленная настройка ПК через AnyDesk</footer>
