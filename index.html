@@ -36,12 +36,12 @@ a.mbox:hover{border-color:var(--lime)}
 .mbox span{color:var(--muted);font-size:.84rem}.mbox b{font-family:'JetBrains Mono',monospace;color:var(--lime)}
 section{margin-top:42px}.stitle{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--lime);margin-bottom:6px}
 h2{font-size:1.5rem;font-weight:800;margin-bottom:18px}
-.plan{display:flex;flex-direction:column;justify-content:space-between;position:relative}.plan.pro{border-color:var(--lime)}
+.plan{position:relative}.plan.pro{border-color:var(--lime)}
 .badge-hot{position:absolute;top:18px;right:18px;background:var(--lime);color:#060608;font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:800;padding:3px 9px;border-radius:5px}
 .price{font-family:'JetBrains Mono',monospace;font-size:2.2rem;font-weight:800;margin:10px 0 16px}
-.plan ul,.box ul{list-style:none;margin-bottom:20px;color:#d1d5db;font-size:.92rem}
+.plan ul,.box ul{list-style:none;color:#d1d5db;font-size:.92rem}
 .plan li,.box li{padding-left:18px;position:relative;margin-bottom:8px}.plan li::before{content:"✓";position:absolute;left:0;color:var(--lime)}.box li::before{content:"→";position:absolute;left:0;color:var(--lime)}
-.plan .btn{width:100%}
+.plan li:last-child,.box li:last-child{margin-bottom:0}
 .escrow{margin-top:14px;background:#111310;border:1px solid rgba(163,230,53,.3);border-radius:12px;padding:15px 20px;font-size:.9rem}.escrow b{color:var(--lime)}
 .box{margin-bottom:14px}.num{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--lime);margin-bottom:6px;display:block}
 .bcard h3,.box h3{font-size:1.06rem;margin-bottom:8px;color:#fff}.bcard p,.box p{color:var(--muted);font-size:.92rem;margin-bottom:10px}.box p:last-child{margin-bottom:0}.box strong{color:#fff}
@@ -65,8 +65,8 @@ footer{text-align:center;padding:30px 0;color:#6b7280;font-size:.82rem;border-to
   <div class="hero">
     <div>
       <div class="tag-top">WIN 10 / 11 • ANYDESK</div>
-      <h1>Ускорение и чистая настройка Windows</h1>
-      <p>Убираю фоновый хлам и микрофризы даже на слабом железе. Делаю всё у вас на глазах за 1–2 часа.</p>
+      <h1>Оптимизация и чистая настройка Windows</h1>
+      <p>Убираю фоновую нагрузку и фризы даже на старом железе. Работаю прозрачно на вашем экране за 1–2 часа.</p>
       <div class="btns">
         <a href="#contact" class="btn">Заказать</a>
         <button class="btn btn2" onclick="go('guide')">Подготовка ПК</button>
@@ -75,17 +75,17 @@ footer{text-align:center;padding:30px 0;color:#6b7280;font-size:.82rem;border-to
     <img src="ava.jpg" alt="Jerry Boost" class="ava" onerror="this.style.display='none'">
   </div>
   <div class="metrics">
-    <div class="mbox"><span>Время</span><b>1–2 часа</b></div>
-    <div class="mbox"><span>Оплата</span><b>50 / 50</b></div>
-    <div class="mbox"><span>Доступ</span><b>AnyDesk</b></div>
+    <div class="mbox"><span>Длительность</span><b>1–2 часа</b></div>
+    <div class="mbox"><span>Расчет</span><b>50 / 50</b></div>
+    <div class="mbox"><span>Удаленка</span><b>AnyDesk</b></div>
   </div>
   <section>
     <div class="stitle">// ПРОТОКОЛ РАБОТ</div>
-    <h2>Что входит в настройку</h2>
+    <h2>Этапы настройки</h2>
     <div class="bento">
-      <div class="bcard"><span class="num">[01] СИСТЕМА</span><h3>Питание и графика</h3><p>Настройка электропитания, визуальных эффектов и отклика интерфейса без лишних украшательств.</p></div>
-      <div class="bcard"><span class="num">[02] ПРОЦЕССЫ</span><h3>Службы и автозапуск</h3><p>Отключение телеметрии, фоновых процессов и лишнего из автозагрузки. Очистка точек восстановления.</p></div>
-      <div class="bcard"><span class="num">[03] ЖЕЛЕЗО И СЕТЬ</span><h3>Драйверы и пинг</h3><p>Чистка системного мусора, настройка сети для ровного пинга и установка свежих официальных драйверов.</p></div>
+      <div class="bcard"><span class="num">[01] СИСТЕМА</span><h3>Питание и графика</h3><p>Настраиваю электропитание, визуальные параметры и отклик оболочки без лишних эффектов.</p></div>
+      <div class="bcard"><span class="num">[02] ПРОЦЕССЫ</span><h3>Службы и автозагрузка</h3><p>Отключаю телеметрию, фоновые задачи и автостарт лишних утилит, чищу старые точки отката.</p></div>
+      <div class="bcard"><span class="num">[03] ЖЕЛЕЗО И СЕТЬ</span><h3>Драйверы и пинг</h3><p>Удаляю кэш, оптимизирую сетевой адаптер для стабильной задержки и ставлю свежие официальные драйверы.</p></div>
     </div>
   </section>
   <section>
@@ -94,65 +94,62 @@ footer{text-align:center;padding:30px 0;color:#6b7280;font-size:.82rem;border-to
     <div class="plans">
       <div class="plan">
         <div><h3>Только драйверы</h3><div class="price">350 ₽</div>
-        <ul><li>Анализ конфигурации ПК</li><li>Подбор официальных версий</li><li>Чистая установка драйверов</li></ul></div>
-        <a href="#contact" class="btn btn2">Выбрать</a>
+        <ul><li>Проверка железа</li><li>Загрузка официальных версий</li><li>Чистая установка пакетов</li></ul></div>
       </div>
       <div class="plan pro">
         <span class="badge-hot">ХИТ</span>
         <div><h3>Полный тюнинг</h3><div class="price">450 ₽</div>
-        <ul><li>Полная настройка Windows 10/11</li><li>Отключение служб и телеметрии</li><li>Оптимизация сети и драйверы</li></ul></div>
-        <a href="#contact" class="btn">Выбрать</a>
+        <ul><li>Комплексная настройка Windows 10/11</li><li>Отключение служб и телеметрии</li><li>Настройка сети и свежие драйверы</li></ul></div>
       </div>
     </div>
-    <div class="escrow"><b>Без риска:</b> 50% переводите после подключения, вторые 50% — после проверки результата.</div>
+    <div class="escrow"><b>Без риска:</b> половина суммы после подключения, остаток — после проверки работы ПК.</div>
   </section>
   <section id="contact">
     <div class="stitle">// СВЯЗЬ</div>
-    <h2>Где оформить заказ</h2>
+    <h2>Куда написать для заказа</h2>
     <div class="metrics">
-      <a href="https://t.me/jerryboost_dm" target="_blank" rel="noopener noreferrer" class="mbox"><span>Личка мастера</span><b>Telegram →</b></a>
-      <a href="https://vk.ru/id582196124" target="_blank" rel="noopener noreferrer" class="mbox"><span>Профиль мастера</span><b>ВКонтакте →</b></a>
-      <a href="https://t.me/jerryboostpc" target="_blank" rel="noopener noreferrer" class="mbox"><span>Новости и посты</span><b>Канал ТГ →</b></a>
+      <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="mbox"><span>Личные сообщения</span><b>Telegram →</b></a>
+      <a href="https://vk.ru" target="_blank" rel="noopener noreferrer" class="mbox"><span>Страница мастера</span><b>ВКонтакте →</b></a>
+      <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="mbox"><span>Посты и новости</span><b>Канал ТГ →</b></a>
     </div>
   </section>
 </div>
 <div id="p-guide" class="page">
   <div class="stitle">// ИНСТРУКЦИЯ</div>
-  <h2>Как подготовить компьютер (3 минуты)</h2>
-  <div class="box"><span class="num">ШАГ 01</span><h3>Скачайте и установите AnyDesk</h3>
-    <p>Загрузите программу с официального ресурса <a href="https://anydesk.com" target="_blank" rel="noopener noreferrer" class="lnk">anydesk.com</a>. Запустите файл и нажмите <strong>«Установить AnyDesk»</strong>, чтобы клиент запускался сам после перезагрузки.</p>
+  <h2>Подготовка системы к сеансу (3 минуты)</h2>
+  <div class="box"><span class="num">ШАГ 01</span><h3>Установка клиента AnyDesk</h3>
+    <p>Скачайте утилиту с официального портала <a href="https://anydesk.com" target="_blank" rel="noopener noreferrer" class="lnk">anydesk.com</a>. Запустите файл и обязательно кликните <strong>«Установить AnyDesk»</strong>, чтобы доступ сохранялся после рестартов.</p>
   </div>
-  <div class="box"><span class="num">ШАГ 02</span><h3>Включите временный пароль</h3>
-    <p>Это нужно, чтобы я мог сам переподключаться после 3–4 перезагрузок ПК:</p>
+  <div class="box"><span class="num">ШАГ 02</span><h3>Временный пароль доступа</h3>
+    <p>Нужен для автоматического переподключения после 3–4 перезагрузок компьютера:</p>
     <ul>
-      <li>Откройте меню <strong>☰</strong> сверху справа → <strong>«Настройки»</strong> → раздел <strong>«Доступ»</strong>.</li>
-      <li>В блоке <strong>«Неконтролируемый доступ»</strong> выберите <strong>«Установить пароль»</strong>.</li>
-      <li>Введите временный пароль от 8 знаков с буквами и цифрами (к примеру, <span class="code">Temp1234</span>) и нажмите <strong>«Применить»</strong>. После завершения вы его сотрете.</li>
+      <li>Откройте кнопку меню <strong>☰</strong> вверху справа → <strong>«Настройки»</strong> → пункт <strong>«Доступ»</strong>.</li>
+      <li>В разделе <strong>«Неконтролируемый доступ»</strong> кликните <strong>«Установить пароль»</strong>.</li>
+      <li>Придумайте комбинацию от 8 символов с цифрами и буквами (например, <span class="code">Temp1234</span>) и нажмите <strong>«Применить»</strong>. По окончании работ вы её удалите.</li>
     </ul>
   </div>
-  <div class="box"><span class="num">ШАГ 03</span><h3>Отправьте данные для подключения</h3>
-    <p>Скиньте мне в <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="lnk">Telegram</a> или <a href="https://vk.ru" target="_blank" rel="noopener noreferrer" class="lnk">ВКонтакте</a> цифры из поля <strong>«Это рабочее место»</strong> и заданный пароль.</p>
+  <div class="box"><span class="num">ШАГ 03</span><h3>Передача данных мастеру</h3>
+    <p>Пришлите в <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="lnk">Telegram</a> или <a href="https://vk.ru" target="_blank" rel="noopener noreferrer" class="lnk">ВКонтакте</a> адрес рабочего места и созданный пароль.</p>
   </div>
-  <div class="box"><span class="num">ЭТАПЫ РАБОТЫ • 1–2 ЧАСА</span><h3>Как пройдет настройка</h3>
+  <div class="box"><span class="num">ХОД РАБОТЫ • 1–2 ЧАСА</span><h3>Как проходит сеанс</h3>
     <ul>
-      <li><strong>Старт:</strong> подключаюсь, вы показываете важные папки и софт, затем переводите первую половину — <strong>225 ₽</strong> (или <strong>175 ₽</strong> за драйверы).</li>
-      <li><strong>Процесс:</strong> спокойно делаю работу, не отвлекаясь на переписку — вы видите все действия на экране.</li>
-      <li><strong>Финал:</strong> после последней перезагрузки проверяете ПК, удаляете временный пароль и переводите остаток.</li>
+      <li><strong>Начало:</strong> подключаюсь к экрану, вы показываете важные папки и нужные программы, затем переводите аванс — <strong>225 ₽</strong> (или <strong>175 ₽</strong> за драйверы).</li>
+      <li><strong>Настройка:</strong> молча выполняю все операции, не отвлекаясь на чат — весь процесс виден на вашем мониторе.</li>
+      <li><strong>Завершение:</strong> после финального рестарта проверяете систему, стираете временный пароль и отправляете вторую половину.</li>
     </ul>
   </div>
-  <div class="warn"><strong>Важно:</strong> Переустанавливать систему перед заказом не обязательно. Если ставите чистую ОС сами, любые сборки вы качаете на свой страх и риск — обязательно сверяйте контрольные суммы.</div>
+  <div class="warn"><strong>Обратите внимание:</strong> Переустанавливать Windows заранее не требуется. Если ставите чистую систему сами, любые сборки загружайте на свой страх и риск с обязательной проверкой хеш-сумм.</div>
   <button class="btn btn2" onclick="go('home')">← Вернуться к обзору</button>
 </div>
-
 <div id="p-rules" class="page">
   <div class="stitle">// ДОКУМЕНТАЦИЯ</div>
   <h2>Пользовательское соглашение и отказ от ответственности</h2>
   <div class="box">
-    <p><strong>1. Добровольный характер:</strong> отключение системных служб, телеметрии, обновлений Windows и правка реестра выполняются строго по инициативе и с согласия заказчика.</p>
-    <p><strong>2. Резервные копии:</strong> заказчик обязан заранее скопировать важные личные файлы на внешний диск или в облако и указать программы, которые нельзя затрагивать. Исполнитель не отвечает за потерю данных, о сохранении которых не был предупрежден.</p>
-    <p><strong>3. Совместимость софта и игр:</strong> отключение стандартных компонентов ОС (Defender, службы Xbox, Центр обновлений) может повлиять на запуск отдельных игр, античитов или Microsoft Store. Заказчик принимает этот риск.</p>
-    <p><strong>4. Состояние железа:</strong> проводится только программная настройка системы; исполнитель не несет ответственности за скрытые поломки комплектующих, износ накопителей или перегрев.</p>
-    <p><strong>5. Оплата:</strong> перевод первой половины суммы подтверждает полное согласие с данными правилами.</p>
+    <p><strong>1. Добровольный характер работ:</strong> все операции по оптимизации системы, отключению фоновых служб, телеметрии, Центра обновлений Windows и изменению параметров реестра проводятся исключительно по инициативе и с согласия заказчика.</p>
+    <p><strong>2. Сохранность данных и резервные копии:</strong> заказчик обязуется заранее перенести все важные личные файлы, документы и сохранения на внешний носитель или в облако, а также до начала работ показать программы, которые нельзя затрагивать. Исполнитель не несет ответственности за утерю данных, о сохранности которых не был предупрежден.</p>
+    <p><strong>3. Совместимость игр, античитов и софта:</strong> удаление или отключение встроенных компонентов Windows (включая Defender, службы Xbox, магазин Microsoft Store и обновления) может повлиять на работу отдельных игр, лаунчеров или античитов (например, FACEIT, Vanguard и др.). Заказчик осознает и принимает этот риск.</p>
+    <p><strong>4. Аппаратное состояние ПК:</strong> исполнитель выполняет только программную настройку операционной системы и не отвечает за скрытые технические неисправности, износ накопителей (SSD/HDD), перегрев комплектующих или сбои питания со стороны оборудования заказчика.</p>
+    <p><strong>5. Акцепт условий:</strong> перевод первой половины оплаты (аванса) подтверждает, что заказчик ознакомился с данными правилами и полностью с ними согласен.</p>
   </div>
   <button class="btn btn2" onclick="go('home')">← Вернуться к обзору</button>
 </div>
