@@ -9,14 +9,19 @@
 <style>
 :root{--bg:#060608;--card:#0e0e12;--line:#1d1d24;--lime:#a3e635;--text:#f4f4f5;--muted:#9ca3af}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',sans-serif}
-body{background:var(--bg) linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:36px 36px;color:var(--text);line-height:1.55}
+body{background-color:var(--bg);background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:36px 36px;color:var(--text);line-height:1.55}
 .wrap{max-width:960px;margin:0 auto;padding:0 18px}
-header{position:sticky;top:14px;z-index:50;margin:14px auto 0;background:rgba(14,14,18,.88);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:12px;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{position:sticky;top:14px;z-index:50;margin:14px auto 0;background:rgba(14,14,18,.9);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:12px;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .logo{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:1.05rem;cursor:pointer;display:flex;align-items:center;gap:8px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
-.tabs{display:flex;gap:6px}.tbtn{background:none;border:1px solid transparent;color:var(--muted);padding:6px 12px;border-radius:8px;cursor:pointer;font-size:.85rem;font-weight:600;transition:.2s}
-.tbtn:hover{color:#fff;background:#16161d}.tbtn.on{background:#181820;color:var(--lime);border-color:#2a2a35}
+.tabs{display:flex;gap:6px}
+.tbtn{background:none;border:1px solid transparent;color:var(--muted);padding:6px 12px;border-radius:8px;cursor:pointer;font-size:.85rem;font-weight:600}
+.tbtn.on{background:#181820;color:var(--lime);border-color:#2a2a35}
 .page{display:none;padding-top:34px}.page.on{display:block}
+</style>
+</head>
+<body>
+<style>
 .hero{background:radial-gradient(circle at 85% 15%,rgba(163,230,53,.11),transparent 45%),var(--card);border:1px solid var(--line);border-radius:18px;padding:40px 30px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
 @media(max-width:680px){.hero{grid-template-columns:1fr;text-align:center;padding:28px 18px}.btns{justify-content:center}}
 .tag-top{display:inline-flex;font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--lime);background:rgba(163,230,53,.08);border:1px solid rgba(163,230,53,.25);padding:4px 12px;border-radius:6px;margin-bottom:14px}
@@ -24,17 +29,16 @@ h1{font-size:clamp(1.8rem,4.5vw,2.7rem);font-weight:800;line-height:1.12;margin-
 .hero p{color:var(--muted);max-width:560px;font-size:.98rem;margin-bottom:22px}
 .ava{width:132px;height:132px;border-radius:16px;object-fit:cover;border:1px solid #2e2e3a;margin:0 auto}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--lime);color:#060608;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:700;font-size:.92rem;border:none;cursor:pointer;transition:.2s}
-.btn:hover{filter:brightness(1.08)}.btn2{background:#16161d;color:#fff;border:1px solid #2a2a35}.btn2:hover{border-color:#52525b}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
-@media(max-width:600px){.metrics{grid-template-columns:1fr}}
-.mbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 20px;display:flex;justify-content:space-between;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--lime);color:#060608;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:700;font-size:.92rem;border:none;cursor:pointer}
+.btn2{background:#16161d;color:#fff;border:1px solid #2a2a35}
+.metrics,.plans{display:grid;gap:14px;margin-top:14px}
+.metrics{grid-template-columns:repeat(3,1fr)}.plans{grid-template-columns:repeat(2,1fr)}
+@media(max-width:680px){.metrics,.plans{grid-template-columns:1fr}}
+.mbox,.plan,.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.mbox{display:flex;justify-content:space-between;align-items:center}
 .mbox span{color:var(--muted);font-size:.84rem}.mbox b{font-family:'JetBrains Mono',monospace;color:var(--lime)}
 section{margin-top:40px}.stitle{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--lime);margin-bottom:6px}
 h2{font-size:1.5rem;font-weight:800;margin-bottom:18px}
-.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-@media(max-width:680px){.plans{grid-template-columns:1fr}}
-.plan,.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
 .plan{display:flex;flex-direction:column;justify-content:space-between;position:relative}.plan.pro{border-color:var(--lime)}
 .badge-hot{position:absolute;top:18px;right:18px;background:var(--lime);color:#060608;font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:800;padding:3px 9px;border-radius:5px}
 .price{font-family:'JetBrains Mono',monospace;font-size:2.2rem;font-weight:800;margin:10px 0 16px}
@@ -43,14 +47,12 @@ h2{font-size:1.5rem;font-weight:800;margin-bottom:18px}
 .pbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .escrow{margin-top:14px;background:#111310;border:1px solid rgba(163,230,53,.3);border-radius:12px;padding:15px 20px;font-size:.9rem}.escrow b{color:var(--lime)}
 .box{margin-bottom:14px}.num{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--lime);margin-bottom:6px;display:block}
-.box h3{font-size:1.05rem;margin-bottom:6px;color:#fff}.box p{color:var(--muted);font-size:.92rem;margin-bottom:8px}.box p:last-child{margin-bottom:0}.box strong{color:#fff}
+.box h3{font-size:1.05rem;margin-bottom:6px;color:#fff}.box p{color:var(--muted);font-size:.92rem;margin-bottom:8px}.box strong{color:#fff}
 .code{background:#181820;border:1px solid #2e2e3a;color:var(--lime);padding:2px 7px;border-radius:5px;font-family:'JetBrains Mono',monospace;font-size:.85rem}
 .lnk{color:var(--lime);text-decoration:none;border-bottom:1px solid var(--lime);font-weight:600}
 footer{text-align:center;padding:30px 0;color:#6b7280;font-size:.82rem;border-top:1px solid var(--line);margin-top:46px}
-footer a{color:#9ca3af;text-decoration:none;margin:0 8px}footer a:hover{color:var(--lime)}
+footer a{color:#9ca3af;text-decoration:none;margin:0 8px}
 </style>
-</head>
-<body>
 <div class="wrap">
 <header>
   <div class="logo" onclick="go('home')"><span class="dot"></span>JERRY BOOST PC</div>
@@ -67,9 +69,9 @@ footer a{color:#9ca3af;text-decoration:none;margin:0 8px}footer a:hover{color:va
       <h1>Ускорение и чистая настройка Windows</h1>
       <p>Убираю фоновый хлам и микрофризы даже на слабом железе. Делаю всё у вас на глазах за 1–2 часа.</p>
       <div class="btns">
-        <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="btn">Написать в ТГ</a>
-        <a href="https://vk.ru" target="_blank" rel="noopener noreferrer" class="btn btn2">Написать в ВК</a>
-        <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="btn btn2">JERRY BOOST PC</a>
+        <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="btn">ТГ</a>
+        <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="btn btn2">ТГК</a>
+        <a href="https://vk.ru" target="_blank" rel="noopener noreferrer" class="btn btn2">ВК</a>
       </div>
     </div>
     <img src="ava.jpg" alt="JERRY BOOST PC" class="ava" onerror="this.style.display='none'">
@@ -87,8 +89,8 @@ footer a{color:#9ca3af;text-decoration:none;margin:0 8px}footer a:hover{color:va
         <div><h3>Только драйверы</h3><div class="price">350 ₽</div>
         <ul><li>Проверка железа</li><li>Официальные версии</li><li>Чистая установка</li></ul></div>
         <div class="pbtns">
-          <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="btn btn2">В ТГ</a>
-          <a href="https://vk.ru" target="_blank" rel="noopener noreferrer" class="btn btn2">В ВК</a>
+          <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="btn btn2">ТГ</a>
+          <a href="https://vk.ru" target="_blank" rel="noopener noreferrer" class="btn btn2">ВК</a>
         </div>
       </div>
       <div class="plan pro">
@@ -96,8 +98,8 @@ footer a{color:#9ca3af;text-decoration:none;margin:0 8px}footer a:hover{color:va
         <div><h3>Полный тюнинг</h3><div class="price">450 ₽</div>
         <ul><li>Настройка Windows 10/11</li><li>Отключение служб и телеметрии</li><li>Оптимизация сети и драйверы</li></ul></div>
         <div class="pbtns">
-          <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="btn">В ТГ</a>
-          <a href="https://vk.ru" target="_blank" rel="noopener noreferrer" class="btn btn2">В ВК</a>
+          <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="btn">ТГ</a>
+          <a href="https://vk.ru" target="_blank" rel="noopener noreferrer" class="btn btn2">ВК</a>
         </div>
       </div>
     </div>
@@ -110,7 +112,7 @@ footer a{color:#9ca3af;text-decoration:none;margin:0 8px}footer a:hover{color:va
   <h2>Подготовка ПК</h2>
   <div class="box"><span class="num">01</span><h3>Установите AnyDesk</h3><p>Скачайте с <a href="https://anydesk.com" target="_blank" rel="noopener noreferrer" class="lnk">anydesk.com</a> и нажмите <strong>«Установить AnyDesk»</strong>.</p></div>
   <div class="box"><span class="num">02</span><h3>Временный пароль</h3><p>Меню <strong>☰</strong> → <strong>Настройки</strong> → <strong>Доступ</strong> → <strong>Неконтролируемый доступ</strong> → задайте пароль (например, <span class="code">Temp1234</span>).</p></div>
-  <div class="box"><span class="num">03</span><h3>Отправьте код доступа</h3><p>Пришлите цифры рабочего места и пароль в <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="lnk">Telegram</a> или <a href="https://vk.ru" target="_blank" rel="noopener noreferrer" class="lnk">ВК</a>.</p></div>
+  <div class="box"><span class="num">03</span><h3>Отправьте код доступа</h3><p>Пришлите цифры рабочего места и пароль в <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="lnk">ТГ</a> или <a href="https://vk.ru" target="_blank" rel="noopener noreferrer" class="lnk">ВК</a>.</p></div>
 </div>
 
 <div id="p-rules" class="page">
@@ -125,9 +127,9 @@ footer a{color:#9ca3af;text-decoration:none;margin:0 8px}footer a:hover{color:va
 </div>
 
 <footer>
-  <a href="https://t.me" target="_blank" rel="noopener noreferrer">JERRY BOOST PC</a> •
-  <a href="https://t.me" target="_blank" rel="noopener noreferrer">Личка ТГ</a> •
-  <a href="https://vk.ru" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+  <a href="https://t.me" target="_blank" rel="noopener noreferrer">ТГ</a> •
+  <a href="https://t.me" target="_blank" rel="noopener noreferrer">ТГК</a> •
+  <a href="https://vk.ru" target="_blank" rel="noopener noreferrer">ВК</a>
 </footer>
 </div>
 <script>
