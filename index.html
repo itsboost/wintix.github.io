@@ -6,79 +6,227 @@
 <title>JERRY BOOST PC — Системный тюнинг Windows 10/11</title>
 <meta name="description" content="Удаленная настройка, оптимизация и ускорение ПК на Windows 10 и 11 через AnyDesk.">
 <link rel="icon" id="fav" href="ava.jpg">
+<link href="https://googleapis.com" rel="stylesheet">
 <style>
-:root{--bg:#050505;--panel:#0b0b0b;--card:#111111;--line:#222222;--text:#ffffff;--muted:#888888}
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-body{background:var(--bg);color:var(--text);line-height:1.5;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:16px}
-.app{width:100%;max-width:1040px;min-height:620px;background:var(--panel);border:1px solid var(--line);display:grid;grid-template-columns:250px 1fr}
-@media(max-width:780px){body{padding:0;align-items:flex-start}.app{grid-template-columns:1fr;border:none;min-height:100vh}}
-.side{border-right:1px solid var(--line);padding:24px 18px;display:flex;flex-direction:column;justify-content:space-between;background:#080808}
-@media(max-width:780px){.side{border-right:none;border-bottom:1px solid var(--line);padding:16px}}
-.brand{display:flex;align-items:center;gap:12px;margin-bottom:24px;cursor:pointer}
-@media(max-width:780px){.brand{margin-bottom:14px}}
-.ava{width:44px;height:44px;object-fit:cover;border:1px solid var(--line);filter:grayscale(100%) contrast(115%)}
-.logo{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:800;font-size:.95rem;letter-spacing:.5px}
-.sub{font-size:.75rem;color:var(--muted);font-family:ui-monospace,monospace}
-.nav{display:flex;flex-direction:column;gap:4px}
-@media(max-width:780px){.nav{flex-direction:row;overflow-x:auto;padding-bottom:4px}}
-.tbtn{background:none;border:1px solid transparent;color:var(--muted);padding:10px 12px;text-align:left;cursor:pointer;font-size:.88rem;font-weight:600;display:flex;justify-content:space-between;align-items:center;white-space:nowrap}
-.tbtn:hover{color:var(--text);background:#121212}
-.tbtn.on{background:var(--text);color:var(--bg);font-weight:700}
-.tbtn span{font-family:ui-monospace,monospace;font-size:.75rem;opacity:.6}
-.side-foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
-@media(max-width:780px){.side-foot{display:none}}
-.btn{display:block;width:100%;background:var(--text);color:var(--bg);text-align:center;padding:11px 16px;text-decoration:none;font-weight:700;font-size:.88rem;border:1px solid var(--text);cursor:pointer;transition:opacity .15s}
-.btn:hover{opacity:.85}
-.btn2{background:transparent;color:var(--text);border-color:var(--line);margin-top:8px}
-.btn2:hover{border-color:var(--text);opacity:1}
-.main{padding:32px;overflow-y:auto}
-@media(max-width:780px){.main{padding:20px 16px}}
-.page{display:none}.page.on{display:block}
-.kicker{font-family:ui-monospace,monospace;font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
-h1{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;line-height:1.15;margin-bottom:12px;letter-spacing:-.5px}
-h2{font-size:1.35rem;font-weight:800;margin-bottom:16px}
-.lead{color:var(--muted);font-size:.92rem;max-width:540px;margin-bottom:24px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:24px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:20px}
-@media(max-width:640px){.grid3,.grid2{grid-template-columns:1fr}}
-.cell{background:var(--panel);padding:18px}
-.cell-label{font-size:.78rem;color:var(--muted);display:block;margin-bottom:4px}
-.cell-val{font-family:ui-monospace,monospace;font-weight:700;font-size:1rem}
-.plan{background:var(--panel);padding:22px;position:relative;display:flex;flex-direction:column;justify-content:space-between}
-.tag{position:absolute;top:16px;right:16px;background:var(--text);color:var(--bg);font-family:ui-monospace,monospace;font-size:.68rem;font-weight:800;padding:2px 7px}
-.price{font-family:ui-monospace,monospace;font-size:1.9rem;font-weight:800;margin:8px 0 14px}
-ul.list{list-style:none;font-size:.86rem;color:#cccccc}
-ul.list li{padding-left:16px;position:relative;margin-bottom:7px}
-ul.list li::before{content:"—";position:absolute;left:0;color:var(--muted)}
-.note{border:1px solid var(--line);background:#080808;padding:14px 16px;font-size:.85rem;color:var(--muted);margin-bottom:20px}
-.note b{color:var(--text)}
-details{border:1px solid var(--line);margin-bottom:8px;background:var(--panel)}
-summary{padding:13px 16px;font-size:.88rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+:root{--bg:#060608;--card:#0e0e12;--line:#1d1d24;--lime:#a3e635;--text:#f4f4f5;--muted:#9ca3af}
+html{scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',sans-serif}
+body{background-color:var(--bg);background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:36px 36px;color:var(--text);line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:14px;z-index:50;margin:14px auto 0;background:rgba(14,14,18,.9);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:12px;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:1.05rem;cursor:pointer;display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tbtn{background:none;border:1px solid transparent;color:var(--muted);padding:6px 12px;border-radius:8px;cursor:pointer;font-size:.85rem;font-weight:600;transition:.2s}
+.tbtn:hover{color:#fff;background:#16161d}.tbtn.on{background:#181820;color:var(--lime);border-color:#2a2a35}
+.page{display:none;padding-top:34px}.page.on{display:block}
+.hero{background:radial-gradient(circle at 85% 15%,rgba(163,230,53,.11),transparent 45%),var(--card);border:1px solid var(--line);border-radius:18px;padding:40px 30px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+@media(max-width:680px){.hero{grid-template-columns:1fr;text-align:center;padding:28px 18px}.btns{justify-content:center}}
+.tag-top{display:inline-flex;font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--lime);background:rgba(163,230,53,.08);border:1px solid rgba(163,230,53,.25);padding:4px 12px;border-radius:6px;margin-bottom:14px}
+h1{font-size:clamp(1.8rem,4.5vw,2.7rem);font-weight:800;line-height:1.12;margin-bottom:14px}
+.hero p{color:var(--muted);max-width:560px;font-size:.98rem;margin-bottom:22px}
+.ava{width:132px;height:132px;border-radius:16px;object-fit:cover;border:1px solid #2e2e3a;margin:0 auto}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--lime);color:#060608;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:700;font-size:.92rem;border:none;cursor:pointer;transition:.2s}
+.btn:hover{filter:brightness(1.08)}.btn2{background:#16161d;color:#fff;border:1px solid #2a2a35}.btn2:hover{border-color:#52525b}
+.metrics,.plans,.bento{display:grid;gap:14px;margin-top:14px}
+.metrics,.bento{grid-template-columns:repeat(3,1fr)}.plans{grid-template-columns:repeat(2,1fr)}
+@media(max-width:720px){.metrics,.plans,.bento{grid-template-columns:1fr}}
+.mbox,.plan,.box,.bcard,details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.mbox{display:flex;justify-content:space-between;align-items:center;text-decoration:none;transition:.2s}
+a.mbox:hover{border-color:var(--lime)}
+.mbox span{color:var(--muted);font-size:.84rem}.mbox b{font-family:'JetBrains Mono',monospace;color:var(--lime)}
+section{margin-top:42px}.stitle{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--lime);margin-bottom:6px}
+h2{font-size:1.5rem;font-weight:800;margin-bottom:18px}
+.plan{position:relative}.plan.pro{border-color:var(--lime)}
+.badge-hot{position:absolute;top:18px;right:18px;background:var(--lime);color:#060608;font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:800;padding:3px 9px;border-radius:5px}
+.price{font-family:'JetBrains Mono',monospace;font-size:2.2rem;font-weight:800;margin:10px 0 16px}
+.plan ul,.box ul{list-style:none;color:#d1d5db;font-size:.92rem}
+.plan li,.box li{padding-left:18px;position:relative;margin-bottom:8px}.plan li::before{content:"✓";position:absolute;left:0;color:var(--lime)}.box li::before{content:"→";position:absolute;left:0;color:var(--lime)}
+.plan li:last-child,.box li:last-child{margin-bottom:0}
+.escrow{margin-top:14px;background:#111310;border:1px solid rgba(163,230,53,.3);border-radius:12px;padding:15px 20px;font-size:.9rem}.escrow b{color:var(--lime)}
+details{padding:16px 20px;margin-bottom:10px;border-radius:12px}
+summary{font-weight:600;font-size:.95rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-family:ui-monospace,monospace}
+summary::after{content:"+";font-family:'JetBrains Mono',monospace;color:var(--lime)}
 details[open] summary::after{content:"−"}
-details p{padding:0 16px 14px;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
-.box{border:1px solid var(--line);padding:18px;margin-bottom:12px;background:var(--panel)}
-.box h3{font-size:.98rem;margin-bottom:8px}
-.box p{font-size:.86rem;color:var(--muted);margin-bottom:8px}
-.box p:last-child{margin-bottom:0}
-.box strong{color:var(--text)}
-.specs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
-.spec{border:1px solid var(--line);padding:3px 8px;font-family:ui-monospace,monospace;font-size:.76rem;color:#d4d4d4}
-.code{border:1px solid var(--line);padding:1px 6px;font-family:ui-monospace,monospace;font-size:.82rem;color:var(--text);background:#050505}
-.lnk{color:var(--text);text-decoration:underline;font-weight:600}
+details p{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media(max-width:600px){.ba{grid-template-columns:1fr}}
+.ba div{background:#141419;border:1px solid #22222b;border-radius:10px;padding:14px 16px;font-size:.9rem}
+.ba div.after{border-color:rgba(163,230,53,.35)}
+.specs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.spec{background:#16161d;border:1px solid #2a2a35;color:#e5e7eb;font-family:'JetBrains Mono',monospace;font-size:.8rem;padding:4px 10px;border-radius:6px}
+.box{margin-bottom:14px}.num{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--lime);margin-bottom:6px;display:block}
+.bcard h3,.box h3{font-size:1.06rem;margin-bottom:8px;color:#fff}.bcard p,.box p{color:var(--muted);font-size:.92rem;margin-bottom:10px}.box p:last-child{margin-bottom:0}.box strong{color:#fff}
+.code{background:#181820;border:1px solid #2e2e3a;color:var(--lime);padding:2px 7px;border-radius:5px;font-family:'JetBrains Mono',monospace;font-size:.85rem}
+.lnk{color:var(--lime);text-decoration:none;border-bottom:1px solid var(--lime);font-weight:600}
+.warn{background:#181112;border:1px solid #4c1d24;border-radius:12px;padding:18px 22px;color:#fca5a5;font-size:.9rem;margin-bottom:18px}
+footer{text-align:center;padding:30px 0;color:#6b7280;font-size:.82rem;border-top:1px solid var(--line);margin-top:46px}
 </style>
 </head>
-<body><div class="app"><aside class="side"><div><div class="brand" onclick="go('home')"><img src="ava.jpg" alt="Logo" class="ava"><div><div class="logo">JERRY BOOST</div><div class="sub">WIN 10/11</div></div></div>
-<nav class="nav"><button class="tbtn on" id="b-home" onclick="go('home')">Обзор <span>01</span></button><button class="tbtn" id="b-exp" onclick="go('exp')">Кейс <span>02</span></button><button class="tbtn" id="b-guide" onclick="go('guide')">Подготовка <span>03</span></button><button class="tbtn" id="b-rules" onclick="go('rules')">Правила <span>04</span></button></nav></div>
-<div class="side-foot"><a href="https://t.me" target="_blank" class="btn">Telegram</a><a href="https://vk.ru" target="_blank" class="btn btn2">ВКонтакте</a></div></aside>
-<main class="main"><div id="p-home" class="page on"><h1>Оптимизация Windows</h1><div class="grid2"><div class="plan"><h3>Драйверы</h3><div class="price">350 ₽</div></div><div class="plan"><h3>Полный тюнинг</h3><div class="price">450 ₽</div></div></div>
-<div id="p-exp" class="page"><h2>Личный опыт</h2><div class="box"><h3>Конфигурация ПК</h3><div class="specs"><span class="spec">i5-3550</span><span class="spec">GTX 950</span></div><p>История тестирования и настройки системы.</p></div>
-<div class="grid2"><div class="cell"><b>Было:</b> долгая загрузка и фризы.</div><div class="cell"><b>Стало:</b> быстрый отклик без подвисаний.</div></div></div>
-<div id="p-guide" class="page"><h2>Подготовка</h2><div class="box"><h3>1. Установка AnyDesk</h3><p>Скачайте клиент с сайта anydesk.com и установите его.</p></div>
-<div class="box"><h3>2. Пароль доступа</h3><p>Задайте временный пароль в настройках неконтролируемого доступа.</p></div></div>
-<div id="p-rules" class="page"><h2>Соглашение</h2><div class="box"><p>1. Работы проводятся добровольно по согласию клиента.</p><p>2. Сделайте резервные копии важных файлов заранее.</p></div></div>
-</main></div><script>
-const tabs=['home','exp','guide','rules'];
-function go(id){tabs.forEach(t=>{document.getElementById('p-'+t).classList.toggle('on',t===id);document.getElementById('b-'+t).classList.toggle('on',t===id);});}
-</script></body></html>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo" onclick="go('home')"><span class="dot"></span>JERRY BOOST PC</div>
+  <div class="tabs">
+    <button class="tbtn on" id="b-home" onclick="go('home')">Обзор</button>
+    <button class="tbtn" id="b-exp" onclick="go('exp')">Мой опыт</button>
+    <button class="tbtn" id="b-guide" onclick="go('guide')">Подготовка</button>
+    <button class="tbtn" id="b-rules" onclick="go('rules')">Соглашение</button>
+  </div>
+</header>
+<div id="p-home" class="page on">
+  <div class="hero">
+    <div>
+      <div class="tag-top">WIN 10 / 11 • ANYDESK</div>
+      <h1>Оптимизация и чистая настройка Windows</h1>
+      <p>Убираю фоновую нагрузку и фризы даже на старом железе. Работаю прозрачно на вашем экране за 1–2 часа.</p>
+      <div class="btns">
+        <a href="https://t.me/jerryboost_dm" target="_blank" rel="noopener noreferrer" class="btn">Написать в Telegram</a>
+        <button class="btn btn2" onclick="go('guide')">Подготовка ПК</button>
+      </div>
+    </div>
+    <img src="ava.jpg" alt="Jerry Boost" class="ava" onerror="this.style.display='none'">
+  </div>
+  <div class="metrics">
+    <div class="mbox"><span>Длительность</span><b>1–2 часа</b></div>
+    <div class="mbox"><span>Расчет</span><b>50 / 50</b></div>
+    <div class="mbox"><span>Удаленка</span><b>AnyDesk</b></div>
+  </div>
+  <section>
+    <div class="stitle">// ПРОТОКОЛ РАБОТ</div>
+    <h2>Этапы настройки</h2>
+    <div class="bento">
+      <div class="bcard"><span class="num">[01] СИСТЕМА</span><h3>Питание и графика</h3><p>Настраиваю электропитание, визуальные параметры и отклик оболочки без лишних эффектов.</p></div>
+      <div class="bcard"><span class="num">[02] ПРОЦЕССЫ</span><h3>Службы и автозагрузка</h3><p>Отключаю телеметрию, фоновые задачи и автостарт лишних утилит, чищу старые точки отката.</p></div>
+      <div class="bcard"><span class="num">[03] ЖЕЛЕЗО И СЕТЬ</span><h3>Драйверы и пинг</h3><p>Удаляю кэш, оптимизирую сетевой адаптер для стабильной задержки и ставлю свежие официальные драйверы.</p></div>
+    </div>
+  </section>
+  <section>
+    <div class="stitle">// ПРАЙС-ЛИСТ</div>
+    <h2>Тарифы</h2>
+    <div class="plans">
+      <div class="plan">
+        <div><h3>Только драйверы</h3><div class="price">350 ₽</div>
+        <ul><li>Проверка железа</li><li>Загрузка официальных версий</li><li>Чистая установка пакетов</li></ul></div>
+      </div>
+      <div class="plan pro">
+        <span class="badge-hot">ХИТ</span>
+        <div><h3>Полный тюнинг</h3><div class="price">450 ₽</div>
+        <ul><li>Комплексная настройка Windows 10/11</li><li>Отключение служб и телеметрии</li><li>Настройка сети и свежие драйверы</li></ul></div>
+      </div>
+    </div>
+    <div class="escrow"><b>Без риска:</b> половина суммы после подключения, остаток — после проверки работы ПК.</div>
+  </section>
+  <section>
+    <div class="stitle">// FAQ</div>
+    <h2>Частые вопросы</h2>
+    <details><summary>Не пропадут ли мои файлы, игры и сохранения?</summary><p>Нет. Перед началом работы вы сами показываете папки и программы, которые нельзя трогать. Чистится только системный кэш и ненужные фоновые службы.</p></details>
+    <details><summary>Не слетит ли активация Windows?</summary><p>Нет, ваша текущая лицензия и активация системы полностью сохраняются.</p></details>
+    <details><summary>Подойдет ли настройка для ноутбука?</summary><p>Да, особенно для слабых и старых моделей — снижается фоновая нагрузка на процессор, память и нагрев.</p></details>
+    <details><summary>Смогу ли я сам потом устанавливать игры и программы?</summary><p>Конечно. Компьютер остается полностью рабочим для любых повседневных задач, браузеров, Steam и других лаунчеров.</p></details>
+  </section>
+  <section id="contact">
+    <div class="stitle">// СВЯЗЬ</div>
+    <h2>Где оформить заказ</h2>
+    <div class="metrics">
+      <a href="https://t.me/jerryboost_dm" target="_blank" rel="noopener noreferrer" class="mbox"><span>Личка</span><b>Telegram →</b></a>
+      <a href="https://vk.ru/id582196124" target="_blank" rel="noopener noreferrer" class="mbox"><span>Личка</span><b>ВКонтакте →</b></a>
+      <a href="https://t.me/jerryboostpc" target="_blank" rel="noopener noreferrer" class="mbox"><span>Посты и новости</span><b>Канал ТГ →</b></a>
+    </div>
+  </section>
+</div>
+<div id="p-exp" class="page">
+  <div class="stitle">// ЛИЧНЫЙ ОПЫТ</div>
+  <h2>Как я оживил свой старый ПК</h2>
+  <div class="box">
+    <span class="num">МОЯ КОНФИГУРАЦИЯ</span>
+    <h3>Железо, на котором всё проверялось</h3>
+    <div class="specs">
+      <span class="spec">GTX 950</span>
+      <span class="spec">Intel Core i5-3550</span>
+      <span class="spec">16 ГБ ОЗУ DDR3</span>
+      <span class="spec">Обычный HDD</span>
+      <span class="spec">Материнская плата Gigabyte (2010)</span>
+    </div>
+    <p>Когда я только начал пользоваться этим компьютером, я вообще не разбирался в настройке системы. Из-за старого жесткого диска и кучи стандартного хлама Windows компьютер ужасно тормозил и постоянно подвисал.</p>
+    <p>Со временем я начал глубоко изучать, как работает система, какие службы можно безопасно отключать, как правильно настраивать питание, драйверы и фоновые процессы. Перепробовал десятки вариантов, отсеял всё лишнее и полностью настроил ПК под себя.</p>
+  </div>
+
+  <div class="ba">
+    <div>
+      <span class="num" style="color:#f87171">ДО НАСТРОЙКИ</span>
+      <p style="color:#d4d4d8;margin-top:6px">• Компьютер очень долго включался и прогружал рабочий стол</p>
+      <p style="color:#d4d4d8">• Браузер и папки открывались с заметной задержкой</p>
+      <p style="color:#d4d4d8">• В фоне висели десятки ненужных процессов, система постоянно глючила и подлагивала</p>
+    </div>
+    <div class="after">
+      <span class="num">ПОСЛЕ НАСТРОЙКИ</span>
+      <p style="color:#f4f4f5;margin-top:6px">• Система стала запускаться заметно быстрее даже на старом HDD</p>
+      <p style="color:#f4f4f5">• Браузер, программы и игры открываются плавно и без долгих зависаний</p>
+      <p style="color:#f4f4f5">• Ушли постоянные фризы — именно эту проверенную схему настройки я теперь делаю клиентам</p>
+    </div>
+  </div>
+
+  <div style="margin-top:20px">
+    <button class="btn btn2" onclick="go('home')">← Вернуться к обзору</button>
+  </div>
+</div>
+<div id="p-guide" class="page">
+  <div class="stitle">// ИНСТРУКЦИЯ</div>
+  <h2>Подготовка системы к сеансу (3 минуты)</h2>
+  <div class="box"><span class="num">ШАГ 01</span><h3>Установка клиента AnyDesk</h3>
+    <p>Скачайте утилиту с официального портала <a href="https://anydesk.com" target="_blank" rel="noopener noreferrer" class="lnk">anydesk.com</a>. Запустите файл и обязательно кликните <strong>«Установить AnyDesk»</strong>, чтобы доступ сохранялся после рестартов.</p>
+  </div>
+  <div class="box"><span class="num">ШАГ 02</span><h3>Временный пароль доступа</h3>
+    <p>Нужен для автоматического переподключения после 3–4 перезагрузок компьютера:</p>
+    <ul>
+      <li>Откройте кнопку меню <strong>☰</strong> вверху справа → <strong>«Настройки»</strong> → пункт <strong>«Доступ»</strong>.</li>
+      <li>В разделе <strong>«Неконтролируемый доступ»</strong> кликните <strong>«Установить пароль»</strong>.</li>
+      <li>Придумайте комбинацию от 8 символов с цифрами и буквами (например, <span class="code">Temp1234</span>) и нажмите <strong>«Применить»</strong>. По окончании работ вы её удалите.</li>
+    </ul>
+  </div>
+  <div class="box"><span class="num">ШАГ 03</span><h3>Передача данных мастеру</h3>
+    <p>Пришлите в <a href="https://t.me/jerryboost_dm" target="_blank" rel="noopener noreferrer" class="lnk">Telegram</a> или <a href="https://vk.ru/id582196124" target="_blank" rel="noopener noreferrer" class="lnk">ВКонтакте</a> адрес рабочего места и созданный пароль.</p>
+  </div>
+  <div class="box"><span class="num">ХОД РАБОТЫ • 1–2 ЧАСА</span><h3>Как проходит сеанс</h3>
+    <ul>
+      <li><strong>Начало:</strong> подключаюсь к экрану, вы показываете важные папки и нужные программы, затем переводите аванс — <strong>225 ₽</strong> (или <strong>175 ₽</strong> за драйверы).</li>
+      <li><strong>Настройка:</strong> молча выполняю все операции, не отвлекаясь на чат — весь процесс виден на вашем мониторе.</li>
+      <li><strong>Завершение:</strong> после финального рестарта проверяете систему, стираете временный пароль и отправляете вторую половину.</li>
+    </ul>
+  </div>
+  <div class="warn"><strong>Обратите внимание:</strong> Переустанавливать Windows заранее не требуется. Если ставите чистую систему сами, любые сборки загружайте на свой страх и риск с обязательной проверкой хеш-сумм.</div>
+  <button class="btn btn2" onclick="go('home')">← Вернуться к обзору</button>
+</div>
+<div id="p-rules" class="page">
+  <div class="stitle">// ДОКУМЕНТАЦИЯ</div>
+  <h2>Пользовательское соглашение и отказ от ответственности</h2>
+  <div class="box">
+    <p><strong>1. Добровольный характер работ:</strong> все операции по оптимизации системы, отключению фоновых служб, телеметрии, Центра обновлений Windows и изменению параметров реестра проводятся исключительно по инициативе и с согласия заказчика.</p>
+    <p><strong>2. Сохранность данных и резервные копии:</strong> заказчик обязуется заранее перенести все важные личные файлы, документы и сохранения на внешний носитель или в облако, а также до начала работ показать программы, которые нельзя затрагивать. Исполнитель не несет ответственности за утерю данных, о сохранности которых не был предупрежден.</p>
+    <p><strong>3. Совместимость игр, античитов и софта:</strong> удаление или отключение встроенных компонентов Windows (включая Defender, службы Xbox, магазин Microsoft Store и обновления) может повлиять на работу отдельных игр, лаунчеров или античитов (например, FACEIT, Vanguard и др.). Заказчик осознает и принимает этот риск.</p>
+    <p><strong>4. Аппаратное состояние ПК:</strong> исполнитель выполняет только программную настройку операционной системы и не отвечает за скрытые технические неисправности, износ накопителей (SSD/HDD), перегрев комплектующих или сбои питания со стороны оборудования заказчика.</p>
+    <p><strong>5. Акцепт условий:</strong> перевод первой половины оплаты (аванса) подтверждает, что заказчик ознакомился с данными правилами и полностью с ними согласен.</p>
+  </div>
+  <button class="btn btn2" onclick="go('home')">← Вернуться к обзору</button>
+</div>
+
+<footer>JERRY BOOST PC • SYSTEM TUNING</footer>
+</div>
+<script>
+const p=['home','exp','guide','rules'];
+function go(x){
+  if(!p.includes(x))x='home';
+  p.forEach(i=>{document.getElementById('p-'+i).classList.toggle('on',i===x);document.getElementById('b-'+i).classList.toggle('on',i===x)});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+try{
+  const c=document.createElement('canvas');c.width=64;c.height=64;const g=c.getContext('2d');
+  g.fillStyle='#0e0e12';g.beginPath();g.roundRect(0,0,64,64,14);g.fill();
+  g.fillStyle='#a3e635';g.beginPath();g.moveTo(36,10);g.lineTo(16,36);g.lineTo(31,36);g.lineTo(27,54);g.lineTo(48,28);g.lineTo(33,28);g.closePath();g.fill();
+  document.getElementById('fav').href=c.toDataURL('image/png');
+}catch(e){}
+</script>
+</body>
+</html>
